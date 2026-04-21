@@ -1,0 +1,23 @@
+services:
+  rpa:
+    build:
+      context: ./CurrencyRpa
+      dockerfile: Dockerfile
+    volumes:
+      - currency-data:/app/data
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./CurrencyApi
+      dockerfile: Dockerfile
+    ports:
+      - "5000:8080"
+    volumes:
+      - currency-data:/app/data
+    depends_on:
+      - rpa
+    restart: unless-stopped
+
+volumes:
+  currency-data:
