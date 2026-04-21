@@ -1,4 +1,4 @@
-# 💱 Currency Tracker
+# 💱 Rastreador de Moeda
 
 Sistema automatizado de captura e disponibilização de cotações de moedas em tempo real, composto por um **RPA Worker** e uma **Web API RESTful**, ambos containerizados com Docker.
 
